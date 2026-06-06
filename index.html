@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Furkan Gürses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070c18;
+    --surface: #0d1526;
+    --surface-2: #111e35;
+    --border: #1a2d4a;
+    --border-light: #223355;
+    --text-primary: #e2e8f4;
+    --text-secondary: #8899bb;
+    --text-muted: #506080;
+    --accent-blue: #38bdf8;
+    --accent-teal: #2dd4bf;
+    --accent-indigo: #818cf8;
+    --accent-violet: #a78bfa;
+    --accent-green: #4ade80;
+    --accent-amber: #fbbf24;
+    --tag-bg: #122040;
+    --tag-text: #7ba9d4;
+    --cat-1: #38bdf8;
+    --cat-2: #2dd4bf;
+    --cat-3: #818cf8;
+    --cat-4: #f472b6;
+    --cat-5: #86efac;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 15px; }
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+    line-height: 1.65;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 52px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-left {}
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-name {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+  .header-role {
+    font-size: 14px;
+    color: var(--accent-blue);
+    font-weight: 400;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .header-right {
+    text-align: right;
+  }
+  .header-section-title {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+  .header-section-title span {
+    color: var(--accent-teal);
+  }
+  .section-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 6px;
+  }
+
+  /* ── Category ── */
+  .category {
+    margin-bottom: 44px;
+  }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .cat-line {
+    width: 32px;
+    height: 2px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .cat-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-secondary);
+  }
+  .cat-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  /* ── Project Card ── */
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 0;
+  }
+  .project-card:hover {
+    border-color: var(--border-light);
+    background: var(--surface-2);
+  }
+
+  .cat-1-card::before { background: var(--cat-1); }
+  .cat-2-card::before { background: var(--cat-2); }
+  .cat-3-card::before { background: var(--cat-3); }
+  .cat-4-card::before { background: var(--cat-4); }
+  .cat-5-card::before { background: var(--cat-5); }
+  .cat-1-line { background: var(--cat-1); }
+  .cat-2-line { background: var(--cat-2); }
+  .cat-3-line { background: var(--cat-3); }
+  .cat-4-line { background: var(--cat-4); }
+  .cat-5-line { background: var(--cat-5); }
+  .cat-1-title { color: var(--cat-1) !important; }
+  .cat-2-title { color: var(--cat-2) !important; }
+  .cat-3-title { color: var(--cat-3) !important; }
+  .cat-4-title { color: var(--cat-4) !important; }
+  .cat-5-title { color: var(--cat-5) !important; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+  .card-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+    line-height: 1.4;
+  }
+  .card-github {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    transition: border-color 0.2s, color 0.2s;
+    margin-top: 2px;
+  }
+  .card-github:hover { border-color: var(--border-light); color: var(--text-secondary); }
+  .card-github svg { width: 12px; height: 12px; }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    border: 1px solid #1a3055;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-text {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+  }
+  .footer-link {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-blue);
+    text-decoration: none;
+    opacity: 0.7;
+  }
+  .footer-link:hover { opacity: 1; }
+
+  /* Print */
+  @media print {
+    body { background: white; color: #111; padding: 20px; }
+    .project-card { border-color: #ddd; background: #fafafa; break-inside: avoid; }
+    .card-title { color: #111; }
+    .card-desc { color: #444; }
+    .tag { background: #f0f4f8; color: #334; border-color: #ddd; }
+    .card-index { background: #f0f0f0; color: #888; border-color: #ddd; }
+    .cat-title { color: #555 !important; }
+    .cat-count { color: #aaa; }
+    .header { border-bottom-color: #ddd; }
+    .header-name { color: #111; }
+    .header-role { color: #3399cc; }
+    .header-section-title { color: #111; }
+    .section-subtitle { color: #aaa; }
+    .footer { border-top-color: #ddd; }
+    .footer-text { color: #aaa; }
+    .cat-1-title { color: #0077bb !important; }
+    .cat-2-title { color: #008877 !important; }
+    .cat-3-title { color: #5566dd !important; }
+    .cat-4-title { color: #cc4488 !important; }
+    .cat-5-title { color: #228833 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-label">Portfolio</div>
+      <div class="header-name">Furkan Gürses</div>
+      <div class="header-role">// Cloud & DevOps Engineer</div>
+    </div>
+    <div class="header-right">
+      <div class="header-section-title">Projects <span>&</span><br>Technical Work</div>
+      <div class="section-subtitle">github.com/furkangurses &nbsp;·&nbsp; 7 repos</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- CATEGORY 1: AWS Cloud Architecture -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-line cat-1-line"></div>
+      <div class="cat-title cat-1-title">AWS Cloud Architecture</div>
+      <div class="cat-count">5 projects</div>
+    </div>
+
+    <!-- P1 -->
+    <div class="project-card cat-1-card">
+      <div class="card-top">
+        <div class="card-index">01</div>
+        <div class="card-title">Enterprise AWS Full-Stack Employee Directory</div>
+        <a class="card-github" href="https://github.com/furkangurses/AWS-Cloud-Solutions-Architect" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        Scalable full-stack uygulama: Amazon EC2 üzerinde Python uygulaması, S3 ile statik varlık yönetimi, DynamoDB ile NoSQL veri katmanı. IAM rolleri ve RBAC politikalarıyla güvenlik. Auto Scaling + ELB ile yüksek erişilebilirlik mimarisi. CloudWatch ile gözlemlenebilirlik ve alarm altyapısı kuruldu.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Amazon EC2</span><span class="tag">S3</span><span class="tag">DynamoDB</span>
+        <span class="tag">IAM / RBAC</span><span class="tag">VPC</span><span class="tag">ELB</span>
+        <span class="tag">Auto Scaling</span><span class="tag">CloudWatch</span>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="project-card cat-1-card">
+      <div class="card-top">
+        <div class="card-index">02</div>
+        <div class="card-title">AWS Enterprise Data Lake Platform</div>
+        <a class="card-github" href="https://github.com/furkangurses/AWS-Cloud-Solutions-Architect" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        Kurumsal ölçekli veri gölü mimarisi: AWS Lake Formation ile Tag-Based Access Control (TBAC), S3 depolama katmanları, AWS Glue ETL pipeline'ları ve Athena ile serverless SQL sorgulama. Redshift ile veri ambarı entegrasyonu ve çok katmanlı güvenlik politikaları tasarlandı.
+      </div>
+      <div class="card-tags">
+        <span class="tag">AWS Glue</span><span class="tag">Amazon Athena</span><span class="tag">Lake Formation</span>
+        <span class="tag">Redshift</span><span class="tag">S3</span><span class="tag">TBAC</span>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="project-card cat-1-card">
+      <div class="card-top">
+        <div class="card-index">03</div>
+        <div class="card-title">AWS Real-Time Clickstream Analytics Platform</div>
+        <a class="card-github" href="https://github.com/furkangurses/AWS-Cloud-Solutions-Architect" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        Gerçek zamanlı veri akış mimarisi: Amazon Kinesis Data Streams ile yüksek hacimli clickstream verisi yakalanması, Lambda fonksiyonları ile stream işleme, DynamoDB'ye düşük gecikmeli yazma. CloudWatch ile metrik izleme ve alarmlar yapılandırıldı.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Amazon Kinesis</span><span class="tag">AWS Lambda</span><span class="tag">DynamoDB</span>
+        <span class="tag">CloudWatch</span><span class="tag">Streaming Architecture</span>
+      </div>
+    </div>
+
+    <!-- P4 -->
+    <div class="project-card cat-1-card">
+      <div class="card-top">
+        <div class="card-index">04</div>
+        <div class="card-title">Serverless Order Processing Pipeline</div>
+        <a class="card-github" href="https://github.com/furkangurses/AWS-Cloud-Solutions-Architect" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        Tam sunucusuz sipariş işleme hattı: API Gateway ile HTTP endpoint yönetimi, Lambda ile iş mantığı, SQS kuyrukları ile asenkron mesajlaşma, SNS ile bildirim sistemi. DynamoDB tabanlı veri kalıcılığı ve Step Functions ile iş akışı orkestrasyonu.
+      </div>
+      <div class="card-tags">
+        <span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">SQS</span>
+        <span class="tag">SNS</span><span class="tag">DynamoDB</span><span class="tag">Step Functions</span>
+      </div>
+    </div>
+
+    <!-- P5 -->
+    <div class="project-card cat-1-card">
+      <div class="card-top">
+        <div class="card-index">05</div>
+        <div class="card-title">AWS Enterprise Landing Zone — Multi-Account Governance</div>
+        <a class="card-github" href="https://github.com/furkangurses/AWS-Cloud-Solutions-Architect" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        AWS Organizations üzerinde kurumsal çok hesaplı yönetim çerçevesi: Control Tower ile otomatik hesap fabrikası, IAM Identity Center ile merkezi erişim yönetimi, Service Control Policies (SCP) ile politika uygulama. Güvenlik, Log Arşivi ve Sandbox OU'ları yapılandırıldı.
+      </div>
+      <div class="card-tags">
+        <span class="tag">AWS Organizations</span><span class="tag">Control Tower</span>
+        <span class="tag">IAM Identity Center</span><span class="tag">SCP</span><span class="tag">GuardDuty</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- CATEGORY 2: Terraform IaC -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-line cat-2-line"></div>
+      <div class="cat-title cat-2-title">Infrastructure as Code (Terraform)</div>
+      <div class="cat-count">2 projects</div>
+    </div>
+
+    <!-- P6 -->
+    <div class="project-card cat-2-card">
+      <div class="card-top">
+        <div class="card-index">06</div>
+        <div class="card-title">Terraform AWS Secure Infrastructure Platform</div>
+        <a class="card-github" href="https://github.com/furkangurses/terraform-aws-architecture-guru" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        Modüler ve ölçeklenebilir IaC çözümü: özel VPC tasarımı, çoklu bölge EC2 dağıtımları, VPC Peering ve Transit Gateway ile ağ topolojisi. Cloud-Init ile otomatik bootstrap, uzak state yönetimi. Yeniden kullanılabilir Terraform modülleri ve DRY prensibiyle geliştirildi. Azure ve GCP provider'ları ile çoklu bulut yapılandırmaları yapıldı.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Terraform</span><span class="tag">AWS VPC</span><span class="tag">Transit Gateway</span>
+        <span class="tag">Multi-Region</span><span class="tag">Azure Provider</span><span class="tag">GCP Provider</span>
+        <span class="tag">IaC Modules</span><span class="tag">Cloud-Init</span>
+      </div>
+    </div>
+
+    <!-- P7 -->
+    <div class="project-card cat-2-card">
+      <div class="card-top">
+        <div class="card-index">07</div>
+        <div class="card-title">AWS Global Network Architecture with Terraform</div>
+        <a class="card-github" href="https://github.com/furkangurses/terraform-aws-architecture-guru" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        AWS küresel ağ altyapısı: birden fazla AWS Region'da VPC dağıtımı, Hub-and-Spoke Transit Gateway mimarisi, VPC Peering karşılaştırmalı analizi. Güvenlik grupları, yönlendirme tabloları ve edge lokasyonlarla tam bağlantılı ağ topolojisi Terraform ile kod olarak tanımlandı.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Terraform</span><span class="tag">Transit Gateway</span><span class="tag">VPC Peering</span>
+        <span class="tag">Multi-Region Networking</span><span class="tag">Route Tables</span><span class="tag">Security Groups</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- CATEGORY 3: DevOps & Cloud-Native -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-line cat-3-line"></div>
+      <div class="cat-title cat-3-title">DevOps & Cloud-Native Engineering</div>
+      <div class="cat-count">2 projects</div>
+    </div>
+
+    <!-- P8 -->
+    <div class="project-card cat-3-card">
+      <div class="card-top">
+        <div class="card-index">08</div>
+        <div class="card-title">DevOps Cloud-Native Engineering Blueprint</div>
+        <a class="card-github" href="https://github.com/furkangurses/DevOps-Cloud-Native-Engineering" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        IBM DevOps Professional Sertifikası kapsamında uçtan uca CI/CD pipeline: GitHub Actions ve Tekton ile "git push → production deploy" otomasyonu. Snyk ve SonarQube ile DevSecOps entegrasyonu, Prometheus + Grafana ile gözlemlenebilirlik. Pytest/Behave ile TDD/BDD test altyapısı. Python Flask ile mikroservis geliştirme.
+      </div>
+      <div class="card-tags">
+        <span class="tag">GitHub Actions</span><span class="tag">Tekton</span><span class="tag">CI/CD</span>
+        <span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Snyk</span>
+        <span class="tag">SonarQube</span><span class="tag">TDD / BDD</span><span class="tag">Python Flask</span>
+      </div>
+    </div>
+
+    <!-- P9 -->
+    <div class="project-card cat-3-card">
+      <div class="card-top">
+        <div class="card-index">09</div>
+        <div class="card-title">Container Orchestration Platform — Docker, Kubernetes & OpenShift</div>
+        <a class="card-github" href="https://github.com/furkangurses/Containers-w-Docker-Kubernetes-OpenShift" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        Kurumsal konteyner orkestrasyon altyapısı: çok katmanlı Dockerfile optimizasyonu, Kubernetes Pods/ReplicaSets/Deployments yönetimi, Rolling Update/Rollback stratejileri. ConfigMap/Secret ile yapılandırma ayrıştırma. Red Hat OpenShift ile S2I (Source-to-Image) pipeline'ları ve Istio Service Mesh ile mikroservis trafik yönetimi. Guestbook uygulaması Capstone projesi olarak tamamlandı.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Red Hat OpenShift</span>
+        <span class="tag">Istio Service Mesh</span><span class="tag">kubectl</span>
+        <span class="tag">ConfigMaps</span><span class="tag">Autoscaling</span><span class="tag">YAML</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- CATEGORY 4: Python & Automation -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-line cat-4-line"></div>
+      <div class="cat-title cat-4-title">Python & Application Development</div>
+      <div class="cat-count">1 project</div>
+    </div>
+
+    <!-- P10 -->
+    <div class="project-card cat-4-card">
+      <div class="card-top">
+        <div class="card-index">10</div>
+        <div class="card-title">Python Flask RESTful API for AI Applications</div>
+        <a class="card-github" href="https://github.com/furkangurses/Python-for-DevOps" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        IBM Python Project for AI Application Development kapsamında: modüler Python uygulaması geliştirilmesi, Flask ile RESTful API tasarımı ve servis mimarisi. Unittest ile kritik modüller için %100 kod kapsamı, Pylint ile statik kod analizi. Uygulama Python packaging standartlarına göre dağıtılabilir formata getirildi.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Python 3</span><span class="tag">Flask</span><span class="tag">RESTful API</span>
+        <span class="tag">Unittest</span><span class="tag">Pylint</span><span class="tag">Python Packaging</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- CATEGORY 5: Infrastructure Foundation -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-line cat-5-line"></div>
+      <div class="cat-title cat-5-title">Infrastructure Foundations</div>
+      <div class="cat-count">2 projects</div>
+    </div>
+
+    <!-- P11 -->
+    <div class="project-card cat-5-card">
+      <div class="card-top">
+        <div class="card-index">11</div>
+        <div class="card-title">Linux System Administration & Cloud Storage Engineering</div>
+        <a class="card-github" href="https://github.com/furkangurses/Linux-Learning" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        DevOps ve SRE odaklı kapsamlı Linux bilgi tabanı (48 commit): LVM ile dinamik depolama yönetimi ve sıfır kesinti ölçeklendirme, AWS EBS provizyon/bölümleme/kalıcı bağlama. Systemd/systemctl ile servis orkestrasyonu, RHEL RPM/YUM/DNF paket yönetimi ve güvenlik sertleştirme, sed/awk ile ileri metin işleme, ACL ve özel izin yönetimi.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Linux / RHEL</span><span class="tag">LVM</span><span class="tag">Systemd</span>
+        <span class="tag">Bash Scripting</span><span class="tag">EBS</span><span class="tag">ACLs</span>
+        <span class="tag">Sed / Awk</span><span class="tag">SSH / DHCP</span>
+      </div>
+    </div>
+
+    <!-- P12 -->
+    <div class="project-card cat-5-card">
+      <div class="card-top">
+        <div class="card-index">12</div>
+        <div class="card-title">Cisco CCNA Network Labs — Enterprise Switching & Routing</div>
+        <a class="card-github" href="https://github.com/furkangurses/Cisco-CCNA-Networking" target="_blank">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+      </div>
+      <div class="card-desc">
+        Cisco CCNA sertifikasyonu kapsamında pratik ağ laboratuvarları: VLAN yapılandırması ve 802.1Q trunking, OSPF dinamik yönlendirme ve Floating Static Routes ile failover, STP/RSTP analizi ve PVST yük dengeleme, Layer 2/3 EtherChannel, VLSM subnetting ve statik yönlendirme. Cisco Packet Tracer üzerinde tüm topolojiler uygulandı.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Cisco IOS</span><span class="tag">VLAN / Trunking</span><span class="tag">OSPF</span>
+        <span class="tag">STP / RSTP</span><span class="tag">EtherChannel</span><span class="tag">VLSM</span>
+        <span class="tag">NAT / ACL</span><span class="tag">Packet Tracer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="footer-text">github.com/furkangurses &nbsp;·&nbsp; 12 projects &nbsp;·&nbsp; 7 repositories</span>
+    <a class="footer-link" href="https://github.com/furkangurses" target="_blank">View all repositories →</a>
+  </div>
+
+</div>
+</body>
+</html>
